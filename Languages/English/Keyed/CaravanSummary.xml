@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <CaravanSummary_Title>On the caravan</CaravanSummary_Title>
+  <CaravanSummary_Empty>Nothing selected yet.</CaravanSummary_Empty>
+  <CaravanSummary_People>People</CaravanSummary_People>
+  <CaravanSummary_Vehicles>Vehicles</CaravanSummary_Vehicles>
+  <CaravanSummary_Others>Others</CaravanSummary_Others>
+  <CaravanSummary_FoodAndMedicine>Food and medicine</CaravanSummary_FoodAndMedicine>
+  <CaravanSummary_Gear>Bedrolls, weapons and apparel</CaravanSummary_Gear>
+  <CaravanSummary_Goods>Other goods</CaravanSummary_Goods>
+  <CaravanSummary_TotalValue>Value of packed items</CaravanSummary_TotalValue>
+  <CaravanSummary_PackLabel>{0} (pack)</CaravanSummary_PackLabel>
+  <CaravanSummary_PackAnimals>Pack animals: {0}</CaravanSummary_PackAnimals>
+  <CaravanSummary_Rideable>Rideable: {0}</CaravanSummary_Rideable>
+</LanguageData>
