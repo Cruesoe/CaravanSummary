@@ -1,16 +1,25 @@
 [b]Shows everything you have picked for a caravan in one panel beside the lists on the Form caravan screen.[/b]
 
+The game splits people, items and travel supplies over three tabs, so you have to click back and forth to check what you have packed. This panel shows it all at once.
+
 [h2]Features[/h2]
 [list]
-[*]People by name, animals, food and medicine, gear and other goods are listed together, whichever tab you are on.
-[*]The panel updates as you change what the caravan takes.
+[*]The panel stays in view on every tab and updates as you change what the caravan takes.
+[*][b]People[/b] are listed by name, with slaves, prisoners and anyone to be captured marked.
+[*][b]Animals[/b] are counted by kind, with pack and rideable animals marked. Mechanoids and entities have their own sections.
+[*][b]Food and medicine[/b], [b]bedrolls, weapons and apparel[/b] and [b]other goods[/b] are counted by item, with silver first among the goods.
 [*]The total market value of the packed items is always at the bottom.
-[*]The game's own lists keep their full width. The panel gets narrower on small screens.
-[*]It also shows when you reform a caravan.
+[*]Hover over a row for the details, such as each animal's name or each item's quality and market value.
+[*]The panel also shows when you reform a caravan.
+[*]The game's own lists keep their full width. The panel gets narrower on small screens, and is hidden when there is no room for it.
 [/list]
 
 [h2]Compatibility[/h2]
-Safe to add to or remove from an existing save.
+[list]
+[*]Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404]Vehicle Framework[/url]. Vehicles have their own section, and people already aboard are listed when you reform.
+[*]Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3676122231]Caravan Skill Sort[/url].
+[*]Safe to add to or remove from an existing save.
+[/list]
 
 [h2]Discord[/h2]
 Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
