@@ -3,6 +3,9 @@
   <CaravanSummary_Title>On the caravan</CaravanSummary_Title>
   <CaravanSummary_Empty>Nothing selected yet.</CaravanSummary_Empty>
   <CaravanSummary_People>People</CaravanSummary_People>
+  <CaravanSummary_Slave>{0} (slave)</CaravanSummary_Slave>
+  <CaravanSummary_Prisoner>{0} (prisoner)</CaravanSummary_Prisoner>
+  <CaravanSummary_Capture>{0} (to capture)</CaravanSummary_Capture>
   <CaravanSummary_Vehicles>Vehicles</CaravanSummary_Vehicles>
   <CaravanSummary_Others>Others</CaravanSummary_Others>
   <CaravanSummary_FoodAndMedicine>Food and medicine</CaravanSummary_FoodAndMedicine>

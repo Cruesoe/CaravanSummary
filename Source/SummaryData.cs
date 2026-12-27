@@ -76,10 +76,10 @@ namespace CaravanSummary
             Group group;
             if (VehicleType != null && VehicleType.IsInstanceOfType(pawn))
                 group = GroupFor(sections, Section.Vehicles, pawn.def, pawn.def.LabelCap, pawn);
-            else if (pawn.IsFreeNonSlaveColonist) group = PeopleGroup(sections, 0, "ColonistsSection");
-            else if (pawn.IsSlave) group = PeopleGroup(sections, 1, "SlavesSection");
-            else if (pawn.IsPrisoner) group = PeopleGroup(sections, 2, "PrisonersSection");
-            else if (pawn.Downed && CaravanUtility.ShouldAutoCapture(pawn, Faction.OfPlayer)) group = PeopleGroup(sections, 3, "CaptureSection");
+            else if (pawn.IsFreeNonSlaveColonist) group = PersonGroup(sections, pawn, 0, null);
+            else if (pawn.IsSlave) group = PersonGroup(sections, pawn, 1, "CaravanSummary_Slave");
+            else if (pawn.IsPrisoner) group = PersonGroup(sections, pawn, 2, "CaravanSummary_Prisoner");
+            else if (pawn.Downed && CaravanUtility.ShouldAutoCapture(pawn, Faction.OfPlayer)) group = PersonGroup(sections, pawn, 3, "CaravanSummary_Capture");
             else if (pawn.IsAnimal) group = GroupFor(sections, Section.Animals, pawn.def, pawn.def.LabelCap, pawn);
             else if (pawn.IsColonyMech) group = GroupFor(sections, Section.Mechs, pawn.def, pawn.def.LabelCap, pawn);
             else if (pawn.IsColonySubhuman) group = GroupFor(sections, Section.Entities, pawn.mutant.Def, pawn.mutant.Def.LabelCap, pawn);
@@ -91,9 +91,10 @@ namespace CaravanSummary
             if (pawn.IsCaravanRideable()) group.Rideable++;
         }
 
-        private static Group PeopleGroup(SortedDictionary<Section, Dictionary<object, Group>> sections, int order, string key)
+        private static Group PersonGroup(SortedDictionary<Section, Dictionary<object, Group>> sections, Pawn pawn, int order, string? statusKey)
         {
-            Group group = GroupFor(sections, Section.People, key, key.Translate(), null);
+            string name = pawn.LabelShortCap;
+            Group group = GroupFor(sections, Section.People, pawn, statusKey == null ? name : statusKey.Translate(name), pawn);
             group.Order = order;
             return group;
         }
@@ -135,9 +136,10 @@ namespace CaravanSummary
             group.Contents[content] = already + count;
         }
 
-        private static IEnumerable<SummaryRow> Rows(Section section, IEnumerable<Group> groups)
+        private static IEnumerable<SummaryRow> Rows(Section section, ICollection<Group> groups)
         {
-            yield return new SummaryRow { Label = Title(section), IsHeader = true };
+            bool people = section == Section.People;
+            yield return new SummaryRow { Label = Title(section), CountText = people ? groups.Count.ToStringCached() : "", IsHeader = true };
             IOrderedEnumerable<Group> ordered = groups.OrderBy(group => group.Order);
             ordered = section == Section.Goods ? ordered.ThenByDescending(group => group.Value) : ordered.ThenByDescending(group => group.Count);
             foreach (Group group in ordered.ThenBy(group => group.Label))
@@ -145,8 +147,8 @@ namespace CaravanSummary
                 yield return new SummaryRow
                 {
                     Label = group.PackAnimals > 0 ? "CaravanSummary_PackLabel".Translate(group.Label) : group.Label,
-                    CountText = group.Count.ToStringCached(),
-                    Tooltip = Tooltip(group),
+                    CountText = people ? "" : group.Count.ToStringCached(),
+                    Tooltip = people ? group.Icon!.LabelCap : Tooltip(group),
                     Icon = group.Icon,
                     Rideable = group.Rideable > 0
                 };

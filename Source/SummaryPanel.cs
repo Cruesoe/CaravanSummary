@@ -116,7 +116,15 @@ namespace CaravanSummary
         {
             Text.Anchor = TextAnchor.LowerLeft;
             GUI.color = Widgets.SeparatorLabelColor;
-            Widgets.Label(new Rect(rect.x, rect.y, rect.width, rect.height - 4f), row.Label.Truncate(rect.width, truncated));
+            var labelRect = new Rect(rect.x, rect.y, rect.width, rect.height - 4f);
+            if (row.CountText.Length > 0)
+            {
+                Text.Anchor = TextAnchor.LowerRight;
+                Widgets.Label(new Rect(labelRect.x, labelRect.y, labelRect.width - 6f, labelRect.height), row.CountText);
+                labelRect.width -= CountWidth;
+                Text.Anchor = TextAnchor.LowerLeft;
+            }
+            Widgets.Label(labelRect, row.Label.Truncate(labelRect.width, truncated));
             GUI.color = Widgets.SeparatorLineColor;
             Widgets.DrawLineHorizontal(rect.x, rect.yMax - 2f, rect.width);
             GUI.color = Color.white;
@@ -134,7 +142,7 @@ namespace CaravanSummary
                 Widgets.ThingIcon(new Rect(x, rect.y + (rect.height - IconSize) / 2f, IconSize, IconSize), row.Icon);
                 x += IconSize + 6f;
             }
-            float right = rect.xMax - CountWidth;
+            float right = rect.xMax - (row.CountText.Length > 0 ? CountWidth : 6f);
             if (row.Rideable)
             {
                 right -= MarkSize;
