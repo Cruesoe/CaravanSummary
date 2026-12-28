@@ -18,6 +18,7 @@ The game splits people, items and travel supplies over three tabs, so you have t
 [list]
 [*]Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404]Vehicle Framework[/url]. Vehicles have their own section, and people already aboard are listed when you reform.
 [*]Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3676122231]Caravan Skill Sort[/url].
+[*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2854310627]Caravan Item Selection Enhanced[/url], turn off its loading list in its mod settings and restart the game. Both lists use the same space.
 [*]Safe to add to or remove from an existing save.
 [/list]
 

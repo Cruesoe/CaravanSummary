@@ -32,6 +32,7 @@ namespace CaravanSummary
         private static string emptyText = "";
         private static string totalLabel = "";
         private static string totalText = "";
+        private static float totalWidth;
         private static float contentHeight;
         private static Vector2 scroll;
 
@@ -86,6 +87,8 @@ namespace CaravanSummary
             emptyText = "CaravanSummary_Empty".Translate();
             totalLabel = "CaravanSummary_TotalValue".Translate();
             totalText = totalValue.ToStringMoney();
+            Text.Font = GameFont.Small;
+            totalWidth = Text.CalcSize(totalText).x;
             truncated.Clear();
             contentHeight = 0f;
             foreach (SummaryRow row in rows) contentHeight += row.IsHeader ? HeaderHeight : RowHeight;
@@ -161,7 +164,8 @@ namespace CaravanSummary
             Widgets.DrawLineHorizontal(rect.x, rect.y, rect.width);
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(rect, totalLabel);
+            float labelWidth = rect.width - totalWidth - Gap;
+            Widgets.Label(new Rect(rect.x, rect.y, labelWidth, rect.height), totalLabel.Truncate(labelWidth, truncated));
             Text.Anchor = TextAnchor.MiddleRight;
             Widgets.Label(rect, totalText);
         }

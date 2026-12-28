@@ -43,7 +43,7 @@ namespace CaravanSummary
             unchecked
             {
                 int hash = transferables.Count;
-                for (int i = 0; i < transferables.Count; i++) hash = hash * 31 + transferables[i].CountToTransfer;
+                for (int i = 0; i < transferables.Count; i++) hash = hash * 16777619 + transferables[i].CountToTransfer;
                 return hash;
             }
         }
@@ -105,7 +105,8 @@ namespace CaravanSummary
             (Section section, int order) = Place(transferable.ThingDef, thing.def);
             Group group = GroupFor(sections, section, (thing.def, thing.Stuff), GenLabel.ThingLabel(thing.def, thing.Stuff).CapitalizeFirst(), thing);
             group.Order = order;
-            float value = transferable.AnyThing.MarketValue * transferable.CountToTransfer;
+            // The game's lists show no value for untradeable things either
+            float value = transferable.ThingDef.tradeability == Tradeability.None ? 0f : transferable.AnyThing.MarketValue * transferable.CountToTransfer;
             group.Value += value;
             Add(group, transferable.LabelCap, transferable.CountToTransfer);
             return value;
