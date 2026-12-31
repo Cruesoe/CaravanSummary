@@ -3,7 +3,7 @@
   <name>Caravan Summary</name>
   <author>Cruesoe</author>
   <packageId>cruesoe.caravansummary</packageId>
-  <modVersion IgnoreIfNoMatchingField="True">261227</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">261231</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
