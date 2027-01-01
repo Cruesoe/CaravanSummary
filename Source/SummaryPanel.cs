@@ -32,7 +32,7 @@ public static class SummaryPanel
     private static int checksum;
     private static int missingVersion;
     private static List<SummaryRow> rows = new List<SummaryRow>();
-    private static readonly Dictionary<string, string> truncated = new Dictionary<string, string>();
+    private static readonly Dictionary<(string text, float width), string> truncated = new Dictionary<(string text, float width), string>();
     private static string totalText = "";
     private static float totalWidth;
     private static float missingCountWidth;
@@ -118,7 +118,7 @@ public static class SummaryPanel
                 odd = false;
                 var header = new Rect(0f, y, width, HeaderHeight);
                 string count = folded ? row.FoldedCountText : row.CountText;
-                if (Visible(header, outRect.height) && skin.Heading(header, row.Label.Truncate(width - CountWidth - 30f, truncated), count, folded, true, row.Missing)) clicked = row.FoldKey;
+                if (Visible(header, outRect.height) && skin.Heading(header, Shorten(row.Label, width - CountWidth - 30f), count, folded, true, row.Missing)) clicked = row.FoldKey;
                 y += HeaderHeight + HeaderGap;
                 continue;
             }
@@ -130,6 +130,12 @@ public static class SummaryPanel
         }
         skin.EndScroll();
         if (clicked != null) ListMemory.ToggleFold(clicked);
+    }
+
+    private static string Shorten(string text, float width)
+    {
+        if (!truncated.TryGetValue((text, width), out string? shortened)) truncated[(text, width)] = shortened = text.Truncate(width);
+        return shortened;
     }
 
     private static bool Visible(Rect rect, float height) => rect.yMax >= scroll.y && rect.y <= scroll.y + height;
@@ -152,7 +158,7 @@ public static class SummaryPanel
             right -= MarkSize;
             GUI.DrawTexture(new Rect(right, rect.y + (rect.height - MarkSize) / 2f, MarkSize, MarkSize), RideableTex);
         }
-        Skin.Label(new Rect(x, rect.y, right - x, rect.height), row.Label.Truncate(right - x, truncated), TextAnchor.MiddleLeft, skin.TextColor);
+        Skin.Label(new Rect(x, rect.y, right - x, rect.height), Shorten(row.Label, right - x), TextAnchor.MiddleLeft, skin.TextColor);
         Skin.Label(new Rect(rect.xMax - countWidth, rect.y, countWidth - 6f, rect.height), row.CountText, TextAnchor.MiddleRight, row.Missing ? skin.WarningColor : skin.TextColor);
     }
 
@@ -160,7 +166,7 @@ public static class SummaryPanel
     {
         skin.Line(rect);
         float labelWidth = rect.width - totalWidth - Gap;
-        Skin.Label(new Rect(rect.x, rect.y, labelWidth, rect.height), Keyed.Get("CaravanSummary_TotalValue").Truncate(labelWidth, truncated), TextAnchor.MiddleLeft, skin.TextColor);
+        Skin.Label(new Rect(rect.x, rect.y, labelWidth, rect.height), Shorten(Keyed.Get("CaravanSummary_TotalValue"), labelWidth), TextAnchor.MiddleLeft, skin.TextColor);
         Skin.Label(rect, totalText, TextAnchor.MiddleRight, skin.TextColor);
     }
 }
