@@ -15,4 +15,44 @@
   <CaravanSummary_PackLabel>{0} (pack)</CaravanSummary_PackLabel>
   <CaravanSummary_PackAnimals>Pack animals: {0}</CaravanSummary_PackAnimals>
   <CaravanSummary_Rideable>Rideable: {0}</CaravanSummary_Rideable>
+  <CaravanSummary_Heading>{0} ({1})</CaravanSummary_Heading>
+  <CaravanSummary_HeadingPicked>{0} ({1} picked of {2})</CaravanSummary_HeadingPicked>
+  <CaravanSummary_Favorites>Favorites</CaravanSummary_Favorites>
+  <CaravanSummary_FavoriteAdd>Add to favorites. Favorites are listed at the top of this tab.</CaravanSummary_FavoriteAdd>
+  <CaravanSummary_FavoriteRemove>Remove from favorites.</CaravanSummary_FavoriteRemove>
+  <CaravanSummary_Bedrolls>Bedrolls</CaravanSummary_Bedrolls>
+  <CaravanSummary_Missing>Missing from {0}</CaravanSummary_Missing>
+  <CaravanSummary_MissingMessage>{0} loaded without: {1}</CaravanSummary_MissingMessage>
+  <CaravanSummary_NotHere>not here</CaravanSummary_NotHere>
+  <CaravanSummary_FoundOf>{0} of {1}</CaravanSummary_FoundOf>
+  <CaravanSummary_Templates>Templates</CaravanSummary_Templates>
+  <CaravanSummary_TemplatesTip>Save who and what this caravan takes, or load a saved caravan.</CaravanSummary_TemplatesTip>
+  <CaravanSummary_TemplatesReforming>Not available while reforming a caravan: everyone is already picked, and loading a template could leave people behind.</CaravanSummary_TemplatesReforming>
+  <CaravanSummary_TemplateSave>Save this selection</CaravanSummary_TemplateSave>
+  <CaravanSummary_TemplateSaveTip>Saves the people, animals and items picked now under a name.</CaravanSummary_TemplateSaveTip>
+  <CaravanSummary_TemplateNothing>Nothing is picked yet.</CaravanSummary_TemplateNothing>
+  <CaravanSummary_TemplateLoad>Load {0}</CaravanSummary_TemplateLoad>
+  <CaravanSummary_TemplateLoadTip>Replaces what is picked now and turns off automatic travel supplies. Anything the colony lacks is listed in the side panel.</CaravanSummary_TemplateLoadTip>
+  <CaravanSummary_TemplateNoPeople>No people saved for this colony. The people picked now stay picked.</CaravanSummary_TemplateNoPeople>
+  <CaravanSummary_TemplateChange>Change a template</CaravanSummary_TemplateChange>
+  <CaravanSummary_TemplateChangeTip>Update, rename or delete a saved template.</CaravanSummary_TemplateChangeTip>
+  <CaravanSummary_TemplateUpdate>Update with this selection</CaravanSummary_TemplateUpdate>
+  <CaravanSummary_TemplateUpdateTip>Replaces what the template holds with what is picked now.</CaravanSummary_TemplateUpdateTip>
+  <CaravanSummary_TemplateUpdateConfirm>Replace what {0} holds with what is picked now?</CaravanSummary_TemplateUpdateConfirm>
+  <CaravanSummary_TemplateRename>Rename</CaravanSummary_TemplateRename>
+  <CaravanSummary_TemplateDelete>Delete</CaravanSummary_TemplateDelete>
+  <CaravanSummary_TemplateDeleteConfirm>Delete the template {0}?</CaravanSummary_TemplateDeleteConfirm>
+  <CaravanSummary_TemplateReplaceConfirm>There is already a template named {0}. Replace it?</CaravanSummary_TemplateReplaceConfirm>
+  <CaravanSummary_TemplateName>Name this template</CaravanSummary_TemplateName>
+  <CaravanSummary_NameNeeded>Enter a name first.</CaravanSummary_NameNeeded>
+  <CaravanSummary_NotLoaded>{0} (not loaded)</CaravanSummary_NotLoaded>
+  <CaravanSummary_SettingsNoTemplates>None yet. Save one from the Templates button when forming a caravan.</CaravanSummary_SettingsNoTemplates>
+  <CaravanSummary_SettingsNoFavorites>None yet. Click the star beside an item when forming a caravan.</CaravanSummary_SettingsNoFavorites>
+  <CaravanSummary_SettingsRemove>Remove</CaravanSummary_SettingsRemove>
+  <CaravanSummary_SettingsHeadings>Headings</CaravanSummary_SettingsHeadings>
+  <CaravanSummary_SettingsOpenAll>Open all headings</CaravanSummary_SettingsOpenAll>
+  <CaravanSummary_SettingsOpenAllTip>Opens every heading that is folded.</CaravanSummary_SettingsOpenAllTip>
+  <CaravanSummary_SettingsOpenAllNothing>No heading is folded.</CaravanSummary_SettingsOpenAllNothing>
+  <CaravanSummary_Search>Search</CaravanSummary_Search>
+  <CaravanSummary_WindowPart>Caravan Summary: Form caravan window</CaravanSummary_WindowPart>
 </LanguageData>

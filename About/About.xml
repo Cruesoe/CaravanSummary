@@ -18,6 +18,8 @@
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>SmashPhil.VehicleFramework</li>
+    <li>LazyFridayStudio.UIRethemed.Core</li>
+    <li>Kopp.CaravanItemSelectionEnhanced</li>
   </loadAfter>
   <description>Shows everything you have picked for a caravan in one panel beside the lists on the Form caravan screen.
 
@@ -26,6 +28,13 @@
 - The total market value of the packed items is always at the bottom.
 - The game's own lists keep their full width. The panel gets narrower on small screens.
 - It also shows when you reform a caravan.
+
+It also makes the lists themselves quicker to use:
+
+- Headings on every tab and in the panel fold away with a click, and stay folded.
+- Star an item to keep it in a Favorites group at the top of its tab.
+- Save a caravan as a template and load it again in one click. Anything you are short of is listed in the panel.
+- With [LFS] UI Rethemed - Core, the whole window takes on its look.
 
 Safe to add to or remove from an existing save.</description>
 </ModMetaData>
