@@ -1,6 +1,8 @@
 .vs/
 Source/bin/
 Source/obj/
+Source/UIRethemed/bin/
+Source/UIRethemed/obj/
 *.user
 *.suo
 *.pdb
